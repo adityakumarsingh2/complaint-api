@@ -1,29 +1,36 @@
-Complaint / Issue Tracker API
-📌 Problem Statement
+<h1>Complaint / Issue Tracker API</h1>
 
-This project is a backend REST API built using Node.js and Express.js to manage complaints or issues.
-The goal is to understand Express routing, middleware, and clean backend architecture.
+<h2>📌 Problem Statement</h2>
+<p>
+  This project is a backend REST API built using <strong>Node.js</strong> and
+  <strong>Express.js</strong> to manage complaints or issues.
+  The goal is to understand Express routing, middleware, and clean backend architecture.
+</p>
+<p>
+  ⚠️ <strong>No database is used</strong> — all data is stored in memory using JavaScript arrays.
+</p>
 
-⚠️ No database is used — all data is stored in memory using JavaScript arrays.
+<h2>🎯 Objectives</h2>
+<ul>
+  <li>Learn REST API design with Express.js</li>
+  <li>Understand separation of concerns (routes, controllers, middleware)</li>
+  <li>Practice middleware execution order</li>
+  <li>Work with in-memory data storage</li>
+</ul>
 
-🎯 Objectives
+<h2>🚫 Mandatory Rules Followed</h2>
+<ul>
+  <li>❌ No database</li>
+  <li>✅ In-memory arrays only</li>
+  <li>✅ Uses <code>express.Router()</code></li>
+  <li>❌ No business logic inside routes</li>
+  <li>✅ All logic handled inside controllers</li>
+  <li>✅ Uses ES Modules (<code>import</code>/<code>export</code>)</li>
+  <li>✅ Follows the given folder structure</li>
+</ul>
 
-* Learn REST API design with Express.js
-* Understand separation of concerns (routes, controllers, middleware)
-* Practice middleware execution order
-* Work with in-memory data storage
-
-🚫 Mandatory Rules Followed
-
-* No database
-* In-memory arrays only
-* Uses express.Router()
-* No business logic in routes
-* Logic handled in controllers
-* Uses ES Modules (import/export)
-* Follows the given folder structure
-
-📁 Project Folder Structure
+<h2>📁 Project Folder Structure</h2>
+<pre><code>
 complaint-api/
 ├── server.js
 ├── app.js
@@ -35,55 +42,93 @@ complaint-api/
 │   ├── logger.middleware.js
 │   └── auth.middleware.js
 └── package.json
+  </code></pre>
 
-🧱 Complaint Object Structure
+<h2>🧱 Complaint Object Structure</h2>
+<pre><code>
 {
   "id": 1,
   "title": "Internet not working",
   "description": "WiFi is down since morning",
   "status": "open"
 }
+  </code></pre>
 
+<ul>
+  <li><strong>id</strong> → Unique number</li>
+  <li><strong>title</strong> → Complaint title</li>
+  <li><strong>description</strong> → Complaint details</li>
+  <li><strong>status</strong> → <code>open</code> or <code>resolved</code></li>
+</ul>
 
-id → Unique number
-title → Complaint title
-description → Complaint details
-status → open or resolved
+<h2>🌐 API Endpoints</h2>
 
-🌐 API Endpoints
+<h3>1️⃣ Get All Complaints (Public)</h3>
+<p><code>GET /complaints</code></p>
+<p>Fetches all complaints stored in memory.</p>
 
-GET /complaints → Fetch all complaints (Public)
-POST /complaints → Create a complaint (Public)
-PUT /complaints/:id/resolve → Resolve complaint (Protected)
-DELETE /complaints/:id → Delete complaint (Protected)
+<h3>2️⃣ Create a New Complaint (Public)</h3>
+<p><code>POST /complaints</code></p>
+<p>Request Body (JSON):</p>
+<pre><code>
+{
+  "title": "Water leakage",
+  "description": "Pipe leaking in washroom"
+}
+  </code></pre>
 
-🛡️ Middleware Used
+<h3>3️⃣ Resolve a Complaint (Protected)</h3>
+<p><code>PUT /complaints/:id/resolve</code></p>
+<p>
+  Marks the complaint status as <strong>resolved</strong>.
+  Protected using Auth Middleware.
+</p>
 
-Logger Middleware (App-Level)
-Logs HTTP method and URL for every request
+<h3>4️⃣ Delete a Complaint (Protected)</h3>
+<p><code>DELETE /complaints/:id</code></p>
+<p>Deletes a complaint by ID. Protected using Auth Middleware.</p>
 
-Auth Middleware (Router-Level)
-Logs Auth checked and protects resolve and delete routes
+<h2>🛡️ Middleware Used</h2>
 
-🔄 Middleware Execution Order
+<h3>Logger Middleware (App-Level)</h3>
+<ul>
+  <li>Runs for every request</li>
+  <li>Logs HTTP method and URL</li>
+</ul>
 
-* Logger Middleware
-* Auth Middleware (protected routes only)
-* Controller Logic
+<h3>Auth Middleware (Router-Level)</h3>
+<ul>
+  <li>Applied only to protected routes</li>
+  <li>Logs <code>Auth checked</code></li>
+  <li>Protects resolve and delete routes</li>
+</ul>
 
-▶️ How to Run the Server
+<h2>🔄 Middleware Execution Order</h2>
+<ol>
+  <li>Logger Middleware</li>
+  <li>Auth Middleware (protected routes only)</li>
+  <li>Controller Logic</li>
+</ol>
+
+<h2>▶️ How to Run the Server</h2>
+<pre><code>
 npm install
 npm start
+  </code></pre>
 
-Output:
+<p><strong>Expected Output:</strong></p>
+<pre><code>
 Server running on port 3000
+  </code></pre>
 
-🧪 Testing
+<h2>🧪 Testing</h2>
+<ul>
+  <li>Browser – GET requests</li>
+  <li>Postman – POST, PUT, DELETE requests</li>
+</ul>
 
-Browser → GET requests
-Postman → POST, PUT, DELETE requests
-
-📌 Conclusion
-
-This project demonstrates a clean and modular Express.js backend architecture using routes,
-controllers, and middleware, without any database, focused on learning backend fundamentals.
+<h2>📌 Conclusion</h2>
+<p>
+  This project demonstrates a clean and modular Express.js backend architecture using
+  routes, controllers, and middleware without any database, focused on learning backend fundamentals.
+</p>
